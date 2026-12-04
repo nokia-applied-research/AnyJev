@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New: `OllamaBackend`** (`anyjev/backends/ollama.py`), scoring next-token log-probabilities
+  through Ollama's native `/api/generate` API (`raw=True`, `logprobs=True`, `top_logprobs=20`),
+  matching labels by raw token bytes and failing closed with `LabelTokenError` when a label falls
+  outside the top 20. Includes `scripts/ollama_parity.py` (reporting refusal rate by `K`, argmax
+  agreement, and restricted log-softmax `|Δ|` against `HFBackend`), offline mocked-HTTP CI tests,
+  and an `@pytest.mark.engine` smoke test.
 - **README: AnyJev Tacitus 31B on the Decision Index 0.4.1 board.** A decision model fine-tuned from
   google/gemma-4-31B-it and read with AnyJev (github.com/MorrisZJ/anyjev-tacitus, weights
   morriszjm/AnyJev-Tacitus-31B): Full score 66.47, tied 3rd on 2026-10-21, with the private parts and the latency
